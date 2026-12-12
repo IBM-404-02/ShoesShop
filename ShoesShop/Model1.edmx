@@ -27,7 +27,7 @@
             <PropertyRef Name="OrderId" />
           </Key>
           <Property Name="OrderId" Type="int" Nullable="false" />
-          <Property Name="OrderDate" Type="date" Nullable="false" />
+          <Property Name="OrderDate" Type="date" Nullable="true" />
           <Property Name="DeliveryDate" Type="date" Nullable="false" />
           <Property Name="PickupPointId" Type="int" Nullable="false" />
           <Property Name="UserId" Type="int" Nullable="false" />
@@ -79,6 +79,7 @@
           <Property Name="SizeRange" Type="nvarchar" MaxLength="30" Nullable="false" />
           <Property Name="Description" Type="nvarchar(max)" />
           <Property Name="Photo" Type="nvarchar" MaxLength="255" />
+          <Property Name="ProductId" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="ProductStock">
           <Key>
@@ -341,7 +342,7 @@
             <PropertyRef Name="OrderId" />
           </Key>
           <Property Name="OrderId" Type="Int32" Nullable="false" />
-          <Property Name="OrderDate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="OrderDate" Type="DateTime" Nullable="true" Precision="0" />
           <Property Name="DeliveryDate" Type="DateTime" Nullable="false" Precision="0" />
           <Property Name="PickupPointId" Type="Int32" Nullable="false" />
           <Property Name="UserId" Type="Int32" Nullable="false" />
@@ -408,6 +409,7 @@
           <NavigationProperty Name="Supplier" Relationship="Self.FK__Product__Supplie__6383C8BA" FromRole="Product" ToRole="Supplier" />
           <NavigationProperty Name="Unit" Relationship="Self.FK__Product__UnitId__619B8048" FromRole="Product" ToRole="Unit" />
           <NavigationProperty Name="ProductStock" Relationship="Self.FK__ProductSt__Artic__693CA210" FromRole="Product" ToRole="ProductStock" />
+          <Property Name="ProductId" Type="Int32" Nullable="false" />
         </EntityType>
         <EntityType Name="ProductStock">
           <Key>
@@ -729,6 +731,7 @@
                 <ScalarProperty Name="SizeRange" ColumnName="SizeRange" />
                 <ScalarProperty Name="Description" ColumnName="Description" />
                 <ScalarProperty Name="Photo" ColumnName="Photo" />
+              <ScalarProperty Name="ProductId" ColumnName="ProductId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
