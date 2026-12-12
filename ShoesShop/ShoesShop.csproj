@@ -8,6 +8,7 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>ShoesShop</RootNamespace>
     <AssemblyName>ShoesShop</AssemblyName>
+    <ApplicationIcon>..\image\Icon.ico</ApplicationIcon>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
@@ -107,6 +108,27 @@
     <Compile Include="UserRole.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Resource Include="..\image\Icon.ico">
+      <Link>image\Icon.ico</Link>
+    </Resource>
+    <Resource Include="..\image\Icon.png">
+      <Link>image\Icon.png</Link>
+    </Resource>
+    <Resource Include="..\image\picture.png">
+      <Link>image\picture.png</Link>
+    </Resource>
+    <Content Include="..\image\*.png;..\image\*.jpg" Exclude="..\image\Icon.png;..\image\picture.png">
+      <Link>image\%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Page Include="CatalogWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="CatalogWindow.xaml.cs">
+      <DependentUpon>CatalogWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CatalogDisplay.cs" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
