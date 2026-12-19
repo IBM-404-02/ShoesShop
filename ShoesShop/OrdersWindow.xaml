@@ -10,6 +10,9 @@
         </DockPanel>
         <Button x:Name="AdminActions" DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="12,0"
                 Content="Добавить заказ" Style="{StaticResource ActionButton}" Visibility="Collapsed" Click="Add_Click"/>
+        <TextBox x:Name="PurchaseResult" DockPanel.Dock="Bottom" Margin="12,0,12,12" Padding="6"
+                 IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" MaxHeight="115"
+                 Visibility="Collapsed"/>
         <ListBox x:Name="OrdersList" Margin="12" BorderThickness="0" MouseLeftButtonUp="Order_Click" KeyDown="Order_KeyDown"
                  VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True"
                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
@@ -35,6 +38,8 @@
                                     <TextBlock Text="Дата доставки" TextAlignment="Center"/>
                                     <TextBlock Text="{Binding DeliveryDate, StringFormat={}{0:dd.MM.yyyy}}"
                                                TextAlignment="Center" FontWeight="Bold"/>
+                                    <Button Content="Расчёт закупки" Margin="0,6,0,0" Padding="3"
+                                            Click="CalculatePurchase_Click"/>
                                 </StackPanel>
                             </Border>
                         </Grid>

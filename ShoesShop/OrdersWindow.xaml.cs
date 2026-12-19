@@ -1,8 +1,10 @@
 ﻿using System.Data.Entity;
 using System.Linq;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using WSUniversalLib;
 
 namespace ShoesShop
 {
@@ -30,13 +32,43 @@ namespace ShoesShop
 
         private void ReloadOrders()
         {
+            PurchaseResult.Visibility = Visibility.Collapsed;
             ShopMessages.Try(this, () =>
             {
                 OrdersList.ItemsSource = Core.Context.CustomerOrder.AsNoTracking()
                     .Include(o => o.OrderStatus).Include(o => o.AppUser).Include(o => o.PickupPoint)
-                    .Include(o => o.OrderItem)
+                    .Include(o => o.OrderItem.Select(item => item.Product))
                     .OrderBy(o => o.OrderId).ToList();
             });
+        }
+
+        private void CalculatePurchase_Click(object sender, RoutedEventArgs e)
+        {
+            var order = (CustomerOrder)((Button)sender).DataContext;
+            var calculation = new Calculation();
+            var lines = new List<string> { $"Заказ № {order.OrderId}. Расчёт закупки" };
+            long total = 0;
+            bool hasError = false;
+
+            foreach (OrderItem position in order.OrderItem.OrderBy(item => item.Article))
+            {
+                Product product = position.Product;
+                int quantity = calculation.GetQuantityForOrder(product.CategoryId, product.SupplierId,
+                    position.Quantity, (float)product.Price, product.Discount);
+                if (quantity < 0)
+                {
+                    lines.Add($"{position.Article} — расчёт недоступен для этих данных.");
+                    hasError = true;
+                    continue;
+                }
+
+                lines.Add($"{position.Article} — {quantity:N0}");
+                total += quantity;
+            }
+
+            lines.Add(hasError ? "Итого: не рассчитано." : $"Итого: {total:N0}");
+            PurchaseResult.Text = string.Join(System.Environment.NewLine, lines);
+            PurchaseResult.Visibility = Visibility.Visible;
         }
 
         private void Add_Click(object sender, RoutedEventArgs e)
