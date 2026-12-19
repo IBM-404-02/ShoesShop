@@ -29,7 +29,9 @@ namespace ShoesShop
             AppUser user;
             try
             {
-                user = Core.Context.AppUser.AsNoTracking().FirstOrDefault(item => item.Login == login);
+                user = Core.Context.AppUser.AsNoTracking()
+                    .Include(item => item.UserRole)
+                    .FirstOrDefault(item => item.Login == login);
             }
             catch (Exception error) when (error is EntityException || error is SqlException || error is InvalidOperationException)
             {

@@ -129,6 +129,29 @@
       <DependentUpon>CatalogWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="CatalogDisplay.cs" />
+    <Page Include="ProductEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="ProductEditor.xaml.cs">
+      <DependentUpon>ProductEditor.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="OrderDisplay.cs" />
+    <Compile Include="ShopMessages.cs" />
+    <Page Include="OrdersWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="OrdersWindow.xaml.cs">
+      <DependentUpon>OrdersWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="OrderEditor.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="OrderEditor.xaml.cs">
+      <DependentUpon>OrderEditor.xaml</DependentUpon>
+    </Compile>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>

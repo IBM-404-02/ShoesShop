@@ -14,11 +14,15 @@ namespace ShoesShop
         {
             Product = product;
             Stock = product.ProductStock.Sum(row => (long)row.Quantity);
+            SearchText = string.Join(" ", product.Article, product.Name, product.Description, product.SizeRange,
+                product.Category?.Name, product.Manufacturer?.Name, product.Supplier?.Name, product.Unit?.Name,
+                product.Photo);
             image = new Lazy<ImageSource>(() => ReadImage(product.Photo));
         }
 
         public Product Product { get; }
         public long Stock { get; }
+        public string SearchText { get; }
         public ImageSource Image => image.Value;
         public string Title => Product.Category.Name + " | " + Product.Name;
         public bool OutOfStock => Stock == 0;
@@ -26,18 +30,26 @@ namespace ShoesShop
         public bool LargeDiscount => Product.Discount > 15;
         public decimal DiscountPrice => Product.Price * (100 - Product.Discount) / 100m;
 
-        private static ImageSource ReadImage(string photo)
+        internal static string PhotoPath(string photo)
+        {
+            return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "image", Path.GetFileName(photo));
+        }
+
+        internal static BitmapSource ReadBitmap(string path)
+        {
+            using (var stream = File.OpenRead(path))
+                return BitmapFrame.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+        }
+
+        internal static ImageSource ReadImage(string photo)
         {
             try
             {
                 if (!string.IsNullOrWhiteSpace(photo))
                 {
-                    var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "image", Path.GetFileName(photo));
+                    var path = PhotoPath(photo);
                     if (File.Exists(path))
-                    {
-                        using (var stream = File.OpenRead(path))
-                            return BitmapFrame.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
-                    }
+                        return ReadBitmap(path);
                 }
             }
             catch (Exception error) when (error is IOException || error is UnauthorizedAccessException ||

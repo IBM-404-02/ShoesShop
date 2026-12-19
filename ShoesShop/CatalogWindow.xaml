@@ -8,14 +8,40 @@
             <Image DockPanel.Dock="Left" Source="image/Icon.png" Height="40" Margin="12,4" Stretch="Uniform"/>
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="12,4">
                 <TextBlock x:Name="UserName" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <Button x:Name="OrdersButton" Content="Заказы" Visibility="Collapsed"
+                        Padding="12,4" Margin="0,0,8,0" Click="Orders_Click"/>
                 <Button Content="Выйти" Padding="12,4" Margin="0" Click="Logout_Click"/>
             </StackPanel>
         </DockPanel>
 
+        <WrapPanel x:Name="ProductFilters" DockPanel.Dock="Top" Margin="12,6" Visibility="Collapsed">
+            <StackPanel Margin="0,0,12,0">
+                <Label Content="Поиск товаров" Target="{Binding ElementName=SearchBox}"/>
+                <TextBox x:Name="SearchBox" Width="200" TextChanged="Filters_Changed"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,12,0">
+                <Label Content="Поставщик" Target="{Binding ElementName=SupplierFilter}"/>
+                <ComboBox x:Name="SupplierFilter" Width="170" DisplayMemberPath="Name"
+                          SelectionChanged="Filters_Changed"/>
+            </StackPanel>
+            <StackPanel>
+                <Label Content="Сортировка" Target="{Binding ElementName=StockSort}"/>
+                <ComboBox x:Name="StockSort" Width="220" SelectedIndex="0" SelectionChanged="Filters_Changed">
+                    <ComboBoxItem Content="Исходный порядок"/>
+                    <ComboBoxItem Content="Остаток по возрастанию"/>
+                    <ComboBoxItem Content="Остаток по убыванию"/>
+                </ComboBox>
+            </StackPanel>
+        </WrapPanel>
+        <Button x:Name="AddProductButton" DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="12,4"
+                Content="Добавить товар" Style="{StaticResource ActionButton}"
+                Visibility="Collapsed" Click="AddProduct_Click"/>
+
         <ListBox x:Name="ProductsList" Margin="12" BorderThickness="0"
                  HorizontalContentAlignment="Stretch" VirtualizingPanel.ScrollUnit="Pixel"
                  VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True"
-                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" PreviewMouseWheel="List_PreviewMouseWheel">
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" PreviewMouseWheel="List_PreviewMouseWheel"
+                 MouseLeftButtonUp="Product_Click" KeyDown="Product_KeyDown">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="Gray" BorderThickness="1" Margin="0,0,0,6" Padding="8">
@@ -46,7 +72,7 @@
                                 <TextBlock Text="{Binding Product.Description, StringFormat=Описание: {0}}" TextWrapping="Wrap"/>
                                 <TextBlock Text="{Binding Product.Manufacturer.Name, StringFormat=Производитель: {0}}"/>
                                 <TextBlock Text="{Binding Product.Supplier.Name, StringFormat=Поставщик: {0}}"/>
-                                <StackPanel Orientation="Horizontal">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Background="White">
                                     <TextBlock Text="Цена: "/>
                                     <TextBlock Text="{Binding Product.Price, StringFormat={}{0:N2} ₽}" Margin="0,0,8,0">
                                         <TextBlock.Style>
