@@ -46,7 +46,7 @@ namespace ShoesShop
         {
             var order = (CustomerOrder)((Button)sender).DataContext;
             var calculation = new Calculation();
-            var lines = new List<string> { $"Заказ № {order.OrderId}. Расчёт закупки" };
+            var lines = new List<string> { "Расчёт закупки" };
             long total = 0;
             bool hasError = false;
 
