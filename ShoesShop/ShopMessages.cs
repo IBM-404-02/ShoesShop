@@ -20,6 +20,7 @@ namespace ShoesShop
                 MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes;
         }
 
+
         internal static bool Try(Window owner, Action action)
         {
             return Try(owner, () =>
